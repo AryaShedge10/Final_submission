@@ -19,6 +19,9 @@ dotenv.config();
 
 const app = express();
 
+// Trust proxy - required when behind reverse proxy (like Render)
+app.set("trust proxy", 1);
+
 // Security middleware
 app.use(helmet());
 
