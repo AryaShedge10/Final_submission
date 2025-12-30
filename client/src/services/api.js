@@ -90,3 +90,12 @@ export const usersAPI = {
   getQuizQuestions: () =>
     apiRequest("/api/users/quiz/questions", { includeAuth: false }),
 };
+
+// Topic API
+export const topicAPI = {
+  suggestTopics: (chatRoomId) =>
+    apiRequest("/api/topics/suggest", {
+      method: "POST",
+      body: JSON.stringify({ chatRoomId }),
+    }),
+};

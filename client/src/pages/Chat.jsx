@@ -6,6 +6,7 @@ import socketService from "../services/socket";
 import Container from "../components/common/Container";
 import Button from "../components/common/Button";
 import ChatSidebar from "../components/chat/ChatSidebar";
+import AITopicSuggestions from "../components/chat/AITopicSuggestions";
 
 const Chat = () => {
   const { roomId } = useParams();
@@ -162,6 +163,22 @@ const Chat = () => {
       setSending(false);
       inputRef.current?.focus();
     }
+  };
+
+  const handleTopicSelect = (topic) => {
+    console.log("🎯 Topic selected:", topic);
+    console.log("🏠 Room ID:", roomId);
+    console.log("👤 User:", user?.name, user?._id || user?.id);
+
+    // Send the selected topic as a message
+    const userId = user._id || user.id;
+
+    // Check if socket is connected
+    const socket = socketService.connect();
+    console.log("🔌 Socket connected:", socket?.connected);
+
+    socketService.sendMessage(roomId, topic, userId, user.name);
+    console.log("📤 Topic message sent via socket");
   };
 
   const getOtherParticipant = () => {
@@ -323,6 +340,12 @@ const Chat = () => {
 
               {/* Message Input - FIX: Sticky at bottom */}
               <div className="shrink-0 py-4 border-t border-slate-700">
+                {/* AI Topic Suggestions */}
+                <AITopicSuggestions
+                  roomId={roomId}
+                  onTopicSelect={handleTopicSelect}
+                />
+
                 <form onSubmit={handleSendMessage} className="flex space-x-2">
                   <input
                     ref={inputRef}
